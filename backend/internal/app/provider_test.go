@@ -1962,10 +1962,10 @@ func TestRunVideoTaskRetriesTransientPollFailureWithoutRecreating(t *testing.T) 
 	}))
 	defer server.Close()
 
-	result, err := runVideoTaskWithPolicy(context.Background(), canvasGenerationInput{
+	result, err := runVideoTaskForTest(context.Background(), canvasGenerationInput{
 		Prompt: "make it move",
 		Config: providerConfig{BaseURL: server.URL + "/v1", APIKey: "test-key", Model: "custom-video-v1"},
-	}, fastVideoPollPolicy())
+	})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -2001,10 +2001,10 @@ func TestRunVideoTaskRetriesDownloadWithoutRepolling(t *testing.T) {
 	}))
 	defer server.Close()
 
-	result, err := runVideoTaskWithPolicy(context.Background(), canvasGenerationInput{
+	result, err := runVideoTaskForTest(context.Background(), canvasGenerationInput{
 		Prompt: "make it move",
 		Config: providerConfig{BaseURL: server.URL + "/v1", APIKey: "test-key", Model: "custom-video-v1"},
-	}, fastVideoPollPolicy())
+	})
 	if err != nil {
 		t.Fatal(err)
 	}

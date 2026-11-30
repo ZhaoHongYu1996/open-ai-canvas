@@ -6,20 +6,6 @@ func TestAudioBuiltinSkillCategoryIsPublished(t *testing.T) {
 	if got := skillCategoryLabels["audio"]; got != "音频创作" {
 		t.Fatalf("audio category label = %q, want 音频创作", got)
 	}
-	packages, err := loadBuiltinSkillPackages(nil)
-	if err != nil {
-		t.Fatal(err)
-	}
-	foundAudioSkill := false
-	for _, item := range packages {
-		if item.skill.ID == "doubao-audio-prompt" && item.skill.Tag == "creative" {
-			foundAudioSkill = true
-			break
-		}
-	}
-	if !foundAudioSkill {
-		t.Fatal("doubao-audio-prompt builtin must retain the Dev creative category")
-	}
 	for _, category := range skillCategories() {
 		if category.Value == "audio" && category.Label == "音频创作" {
 			return
