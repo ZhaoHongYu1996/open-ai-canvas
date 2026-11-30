@@ -100,7 +100,17 @@ export function ImageProfileControls({
             <ImageSettingsTheme theme={theme}>
                 <div className={className}>
                     {showTitle ? <div className="mb-3 text-base font-semibold">图像设置</div> : null}
-                    <ImageParameterFields profile={profile} config={config} onChange={onConfigChange} showSize={showSize} showCount={showCount} showQuality={showQuality} showTransparent={showTransparent} countLimit={countLimit} declaredSizeOptions={declaredSizeOptions} />
+                    <ImageParameterFields
+                        profile={profile}
+                        config={config}
+                        onChange={onConfigChange}
+                        showSize={showSize}
+                        showCount={showCount}
+                        showQuality={showQuality}
+                        showTransparent={showTransparent}
+                        countLimit={countLimit}
+                        declaredSizeOptions={declaredSizeOptions}
+                    />
                 </div>
             </ImageSettingsTheme>
         );
