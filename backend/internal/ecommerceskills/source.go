@@ -9,7 +9,8 @@ import (
 )
 
 func methodDigest(content []byte) string {
-	sum := sha256.Sum256(content)
+	normalized := []byte(strings.ReplaceAll(string(content), "\r\n", "\n"))
+	sum := sha256.Sum256(normalized)
 	return hex.EncodeToString(sum[:])
 }
 
